@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kings Legends Tierlist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#0a0a0f;--bg2:#10101a;--bg3:#16162a;
+      --accent:#f0c040;--text:#e2e8f0;--muted:#64748b;
+      --border:rgba(240,192,64,0.18);--card:rgba(16,16,26,0.95);
+      --nav-h:64px;--pixel:'Press Start 2P',monospace;--body:'Rajdhani',sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{
+      background:var(--bg);color:var(--text);font-family:var(--body);min-height:100vh;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%,rgba(124,58,237,0.18) 0%,transparent 70%),
+        url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%237c3aed' fill-opacity='0.04'%3E%3Cpath d='M0 0h20v20H0zM20 20h20v20H20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+      background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.07) 2px,rgba(0,0,0,0.07) 4px);}
+
+    nav{position:sticky;top:0;z-index:100;background:rgba(10,10,15,0.93);backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border);height:var(--nav-h);display:flex;align-items:center;padding:0 1.5rem;gap:1rem;}
+    .nav-crown{font-size:1.4rem;filter:drop-shadow(0 0 8px var(--accent));animation:float 3s ease-in-out infinite;flex-shrink:0;}
+    @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+    .nav-logo{font-family:var(--pixel);font-size:0.48rem;color:var(--accent);
+      text-shadow:0 0 12px rgba(240,192,64,0.6);letter-spacing:0.04em;line-height:1.7;flex-shrink:0;}
+    .nav-right{margin-left:auto;display:flex;align-items:center;gap:0.75rem;}
+    .discord-btn{display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:8px;
+      background:rgba(88,101,242,0.15);border:1px solid rgba(88,101,242,0.35);
+      color:#7289da;font-family:var(--body);font-weight:700;font-size:0.85rem;
+      text-decoration:none;letter-spacing:0.05em;transition:all 0.2s;text-transform:uppercase;}
+    .discord-btn:hover{background:rgba(88,101,242,0.3);color:#fff;box-shadow:0 0 16px rgba(88,101,242,0.3);}
+    .staff-btn{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;
+      background:rgba(240,192,64,0.08);border:1px solid var(--border);color:var(--muted);
+      font-family:var(--pixel);font-size:0.34rem;cursor:pointer;transition:all 0.2s;letter-spacing:0.05em;white-space:nowrap;}
+    .staff-btn:hover{color:var(--accent);border-color:var(--accent);background:rgba(240,192,64,0.15);}
+    .staff-btn.active{color:var(--accent);border-color:var(--accent);background:rgba(240,192,64,0.12);box-shadow:0 0 16px rgba(240,192,64,0.2);}
+
+    .hero{text-align:center;padding:3.5rem 2rem 1.5rem;}
+    .hero-title{font-family:var(--pixel);font-size:clamp(0.65rem,2.2vw,1rem);color:var(--accent);
+      text-shadow:0 0 10px rgba(240,192,64,0.8),0 0 30px rgba(240,192,64,0.4),4px 4px 0 rgba(0,0,0,0.8);
+      letter-spacing:0.08em;line-height:1.9;margin-bottom:0.4rem;animation:pulse 4s ease-in-out infinite;}
+    @keyframes pulse{
+      0%,100%{text-shadow:0 0 10px rgba(240,192,64,0.8),0 0 30px rgba(240,192,64,0.4),4px 4px 0 rgba(0,0,0,0.8);}
+      50%{text-shadow:0 0 22px rgba(240,192,64,1),0 0 50px rgba(240,192,64,0.6),4px 4px 0 rgba(0,0,0,0.8);}
+    }
+    .hero-sub{font-size:0.9rem;color:var(--muted);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:2rem;}
+    .search-bar{display:flex;justify-content:center;margin-bottom:2.5rem;}
+    .search-wrap{position:relative;width:100%;max-width:440px;}
+    .search-wrap input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;
+      padding:0.8rem 1rem 0.8rem 2.8rem;color:var(--text);font-family:var(--body);font-size:1rem;
+      font-weight:600;outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
+    .search-wrap input::placeholder{color:var(--muted);}
+    .search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(240,192,64,0.12);}
+    .search-icon{position:absolute;left:0.9rem;top:50%;transform:translateY(-50%);color:var(--muted);}
+
+    .ranking-section{max-width:860px;margin:0 auto;padding:0 1.5rem 4rem;}
+    .section-title{font-family:var(--pixel);font-size:0.55rem;color:var(--accent);text-align:center;margin-bottom:0.4rem;letter-spacing:0.1em;}
+    .section-desc{text-align:center;color:var(--muted);font-size:0.85rem;margin-bottom:1.8rem;text-transform:uppercase;letter-spacing:0.15em;}
+    .deco{display:flex;justify-content:center;gap:1rem;margin:0.5rem 0 1.8rem;font-size:1.2rem;opacity:0.25;}
+
+    .modes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.9rem;margin-bottom:2.5rem;}
+    .mode-card{background:var(--card);border:1px solid var(--border);border-radius:12px;
+      padding:1.3rem 1rem;text-align:center;cursor:pointer;transition:all 0.22s;
+      position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:0.5rem;}
+    .mode-card::before{content:'';position:absolute;inset:0;
+      background:linear-gradient(135deg,rgba(240,192,64,0.07) 0%,transparent 60%);opacity:0;transition:opacity 0.22s;}
+    .mode-card:hover::before{opacity:1;}
+    .mode-card:hover{border-color:var(--accent);box-shadow:0 0 20px rgba(240,192,64,0.15),0 8px 32px rgba(0,0,0,0.4);transform:translateY(-4px);}
+    .mode-card.active{border-color:var(--accent);background:rgba(240,192,64,0.06);box-shadow:0 0 24px rgba(240,192,64,0.2);}
+    .mode-icon{font-size:2rem;line-height:1;filter:drop-shadow(0 0 7px rgba(240,192,64,0.4));}
+    .mode-name{font-family:var(--pixel);font-size:0.42rem;color:var(--accent);letter-spacing:0.07em;}
+    .mode-desc{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;}
+
+    .tier-legend{display:flex;flex-wrap:wrap;gap:0.45rem;justify-content:center;margin-bottom:1.8rem;align-items:center;}
+    .tl-item{display:flex;align-items:center;gap:4px;font-family:var(--pixel);font-size:0.3rem;}
+    .tl-dot{width:9px;height:9px;border-radius:3px;flex-shrink:0;}
+    .tl-sep{color:rgba(255,255,255,0.2);font-size:0.75rem;margin:0 0.1rem;font-family:var(--pixel);}
+    .tl-pair{display:flex;align-items:center;gap:0.3rem;}
+
+    .staff-panel{display:none;background:rgba(240,192,64,0.04);border:1px solid var(--border);
+      border-radius:10px;padding:1rem 1.2rem;margin-bottom:1.5rem;gap:0.7rem;flex-wrap:wrap;align-items:flex-end;}
+    .staff-panel.show{display:flex;}
+    .staff-panel input{flex:1;min-width:110px;background:var(--bg3);border:1px solid var(--border);
+      border-radius:7px;padding:0.55rem 0.9rem;color:var(--text);font-family:var(--body);font-size:0.95rem;font-weight:600;outline:none;}
+    .staff-panel input::placeholder{color:var(--muted);}
+    .staff-panel input:focus{border-color:var(--accent);}
+    .staff-panel select{background:var(--bg3);border:1px solid var(--border);border-radius:7px;
+      padding:0.55rem 0.8rem;color:var(--text);font-family:var(--body);font-size:0.9rem;font-weight:700;outline:none;cursor:pointer;}
+    .btn-add{padding:0.55rem 1.2rem;background:rgba(22,163,74,0.15);border:1px solid rgba(22,163,74,0.35);
+      color:#4ade80;border-radius:7px;font-family:var(--pixel);font-size:0.34rem;cursor:pointer;
+      letter-spacing:0.05em;transition:all 0.2s;white-space:nowrap;}
+    .btn-add:hover{background:rgba(22,163,74,0.3);}
+
+    .players-list{display:flex;flex-direction:column;gap:0.55rem;}
+    .player-row{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:1rem;
+      background:var(--card);border:1px solid rgba(255,255,255,0.05);border-radius:10px;
+      padding:0.7rem 1.2rem;transition:all 0.18s;cursor:pointer;}
+    .player-row:hover{border-color:var(--border);background:rgba(22,22,42,0.98);transform:translateX(4px);}
+    .player-row-staff{display:grid;grid-template-columns:48px 1fr auto auto;align-items:center;gap:1rem;
+      background:var(--card);border:1px solid rgba(255,255,255,0.05);border-radius:10px;padding:0.7rem 1.2rem;}
+    .player-row-staff:hover{border-color:var(--border);}
+    .player-rank{font-family:var(--pixel);font-size:0.48rem;text-align:center;}
+    .player-rank.gold{color:#ffd700;text-shadow:0 0 8px rgba(255,215,0,0.5);}
+    .player-rank.silver{color:#c0c0c0;}
+    .player-rank.bronze{color:#cd7f32;}
+    .player-rank.normal{color:var(--muted);}
+    .player-info{display:flex;flex-direction:column;gap:2px;}
+    .player-name{font-weight:700;font-size:1rem;letter-spacing:0.02em;}
+    .player-sub{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;}
+
+    .tier-badge{font-family:var(--pixel);font-size:0.48rem;padding:0.28em 0.7em;border-radius:4px;letter-spacing:0.04em;white-space:nowrap;}
+    .t-HT1{background:rgba(255,34,34,0.2);color:#ff2222;border:1px solid rgba(255,34,34,0.4);box-shadow:0 0 8px rgba(255,34,34,0.2);}
+    .t-LT1{background:rgba(255,80,80,0.12);color:#ff6060;border:1px solid rgba(255,80,80,0.3);}
+    .t-HT2{background:rgba(255,102,0,0.15);color:#ff6600;border:1px solid rgba(255,102,0,0.3);}
+    .t-LT2{background:rgba(255,140,60,0.12);color:#ff9c3c;border:1px solid rgba(255,140,60,0.25);}
+    .t-HT3{background:rgba(255,200,0,0.15);color:#ffc800;border:1px solid rgba(255,200,0,0.3);}
+    .t-LT3{background:rgba(200,200,0,0.12);color:#c8c800;border:1px solid rgba(200,200,0,0.25);}
+    .t-HT4{background:rgba(80,200,80,0.15);color:#50c850;border:1px solid rgba(80,200,80,0.3);}
+    .t-LT4{background:rgba(0,188,212,0.12);color:#00bcd4;border:1px solid rgba(0,188,212,0.25);}
+    .t-HT5{background:rgba(100,116,200,0.15);color:#8899ee;border:1px solid rgba(100,116,200,0.3);}
+    .t-LT5{background:rgba(100,116,139,0.12);color:#94a3b8;border:1px solid rgba(100,116,139,0.2);}
+
+    .tier-select{font-family:var(--pixel);font-size:0.38rem;background:var(--bg2);
+      border:1px solid var(--border);color:var(--accent);border-radius:6px;padding:0.3em 0.5em;cursor:pointer;outline:none;}
+    .tier-select option{background:var(--bg2);color:var(--text);}
+
+    .btn-del{background:rgba(220,38,38,0.12);border:1px solid rgba(220,38,38,0.3);color:#f87171;
+      font-size:0.8rem;cursor:pointer;padding:0.35rem 0.7rem;transition:all 0.2s;border-radius:6px;
+      font-family:var(--body);font-weight:700;white-space:nowrap;}
+    .btn-del:hover{background:rgba(220,38,38,0.3);color:#fff;}
+
+    .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.78);
+      backdrop-filter:blur(7px);z-index:200;align-items:center;justify-content:center;}
+    .overlay.show{display:flex;}
+    @keyframes mIn{from{opacity:0;transform:scale(0.92) translateY(18px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+    .modal{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:2rem;
+      width:100%;max-width:400px;position:relative;animation:mIn 0.25s ease;
+      box-shadow:0 0 60px rgba(240,192,64,0.1),0 32px 80px rgba(0,0,0,0.6);}
+    .modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;
+      color:var(--muted);font-size:1.1rem;cursor:pointer;transition:color 0.2s;}
+    .modal-close:hover{color:var(--accent);}
+    .modal-avatar{width:76px;height:76px;border-radius:10px;border:2px solid var(--border);
+      margin:0 auto 1rem;display:block;image-rendering:pixelated;background:var(--bg2);}
+    .modal-name{font-family:var(--pixel);font-size:0.58rem;color:var(--accent);text-align:center;margin-bottom:0.3rem;}
+    .modal-rank-label{text-align:center;color:var(--muted);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em;margin-bottom:1.4rem;}
+    .modal-stats{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem;}
+    .stat-box{background:var(--bg2);border:1px solid rgba(255,255,255,0.06);border-radius:8px;padding:0.8rem;text-align:center;}
+    .stat-label{font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.25rem;}
+    .stat-value{font-family:var(--pixel);font-size:0.52rem;color:var(--text);}
+    .modal-namemc-btn{display:block;margin:1.4rem auto 0;padding:0.6rem 1.4rem;
+      background:rgba(240,192,64,0.1);border:1px solid var(--border);border-radius:8px;
+      color:var(--accent);font-family:var(--pixel);font-size:0.42rem;text-align:center;
+      letter-spacing:0.07em;transition:all 0.2s;text-decoration:none;}
+    .modal-namemc-btn:hover{background:rgba(240,192,64,0.2);}
+
+    .small-modal{background:var(--bg3);border:1px solid var(--border);border-radius:14px;
+      padding:2rem 2rem 1.6rem;width:100%;max-width:320px;text-align:center;animation:mIn 0.22s ease;}
+    .small-modal h3{font-family:var(--pixel);font-size:0.5rem;color:var(--accent);margin-bottom:1.2rem;letter-spacing:0.07em;}
+    .small-modal input{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:7px;
+      padding:0.7rem 1rem;color:var(--text);font-family:var(--body);font-size:1rem;font-weight:700;
+      outline:none;text-align:center;letter-spacing:0.2em;margin-bottom:0.7rem;}
+    .small-modal input:focus{border-color:var(--accent);}
+    .err-msg{color:#f87171;font-size:0.78rem;margin-bottom:0.6rem;min-height:1.1rem;}
+    .modal-btns{display:flex;gap:0.6rem;justify-content:center;}
+    .btn-ok{padding:0.6rem 1.4rem;background:rgba(240,192,64,0.12);border:1px solid var(--border);
+      border-radius:7px;color:var(--accent);font-family:var(--pixel);font-size:0.38rem;cursor:pointer;transition:all 0.2s;}
+    .btn-ok:hover{background:rgba(240,192,64,0.25);}
+    .btn-cancel{padding:0.6rem 1rem;background:none;border:1px solid rgba(255,255,255,0.08);
+      border-radius:7px;color:var(--muted);font-family:var(--body);font-size:0.85rem;font-weight:700;cursor:pointer;}
+    .btn-cancel:hover{color:var(--text);}
+
+    .confirm-modal{background:var(--bg3);border:1px solid rgba(220,38,38,0.35);border-radius:14px;
+      padding:1.8rem 2rem;width:100%;max-width:340px;text-align:center;animation:mIn 0.2s ease;}
+    .confirm-modal h3{font-family:var(--pixel);font-size:0.48rem;color:#f87171;margin-bottom:0.8rem;}
+    .confirm-modal p{font-size:0.95rem;color:var(--muted);margin-bottom:1.4rem;}
+    .confirm-modal .pname{color:var(--text);font-weight:700;}
+    .confirm-btns{display:flex;gap:0.6rem;justify-content:center;}
+    .btn-confirm-del{padding:0.6rem 1.4rem;background:rgba(220,38,38,0.15);border:1px solid rgba(220,38,38,0.4);
+      border-radius:7px;color:#f87171;font-family:var(--pixel);font-size:0.38rem;cursor:pointer;transition:all 0.2s;}
+    .btn-confirm-del:hover{background:rgba(220,38,38,0.35);color:#fff;}
+
+    /* Toast notificación */
+    .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);
+      background:rgba(22,163,74,0.9);color:#fff;padding:0.7rem 1.4rem;border-radius:8px;
+      font-family:var(--pixel);font-size:0.38rem;letter-spacing:0.06em;
+      transition:transform 0.3s ease;z-index:9000;white-space:nowrap;}
+    .toast.show{transform:translateX(-50%) translateY(0);}
+    .toast.err{background:rgba(220,38,38,0.9);}
+
+    .empty-state{text-align:center;padding:3rem 1rem;color:var(--muted);}
+    .empty-state .ei{font-size:2.5rem;margin-bottom:0.8rem;opacity:0.4;}
+    .empty-state p{font-size:0.82rem;text-transform:uppercase;letter-spacing:0.12em;}
+
+    footer{text-align:center;padding:2rem;border-top:1px solid var(--border);
+      font-size:0.7rem;color:var(--muted);font-family:var(--pixel);letter-spacing:0.05em;}
+    footer span{color:var(--accent);}
+
+    @media(max-width:700px){
+      nav{padding:0 0.8rem;gap:0.6rem;}
+      .nav-logo{display:none;}
+      .modes-grid{grid-template-columns:repeat(2,1fr);}
+      .player-row-staff{grid-template-columns:36px 1fr auto;}
+      .btn-del{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-crown">👑</span>
+  <div class="nav-logo">Kings<br>Legends<br>Tierlist</div>
+  <div class="nav-right">
+    <a href="https://discord.gg/RDrWBatren" target="_blank" class="discord-btn">💬 Discord</a>
+    <button class="staff-btn" id="staffBtn" onclick="openPwd()">🔐 Contraseña Staff</button>
+  </div>
+</nav>
+
+<!-- PWD -->
+<div class="overlay" id="pwdOverlay">
+  <div class="small-modal">
+    <h3>🔑 Acceso Staff</h3>
+    <input type="password" id="pwdInput" placeholder="Contraseña" onkeydown="if(event.key==='Enter')confirmPwd()"/>
+    <div class="err-msg" id="pwdErr"></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closePwd()">Cancelar</button>
+      <button class="btn-ok" onclick="confirmPwd()">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE -->
+<div class="overlay" id="confirmOverlay">
+  <div class="confirm-modal">
+    <h3>⚠ Eliminar jugador</h3>
+    <p>¿Seguro que quieres eliminar a <span class="pname" id="delName"></span>?</p>
+    <div class="confirm-btns">
+      <button class="btn-cancel" onclick="closeConfirm()">Cancelar</button>
+      <button class="btn-confirm-del" onclick="confirmDelete()">🗑 Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- PLAYER MODAL -->
+<div class="overlay" id="playerOverlay" onclick="closePlayerBg(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closePlayer()">✕</button>
+    <img class="modal-avatar" id="mAvatar" src="" alt=""/>
+    <div class="modal-name" id="mName"></div>
+    <div class="modal-rank-label" id="mRank"></div>
+    <div class="modal-stats" id="mStats"></div>
+    <a class="modal-namemc-btn" id="mNameMC" href="#" target="_blank"></a>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<div class="hero">
+  <div class="hero-title">👑 Kings Legends Tierlist 👑</div>
+  <div class="hero-sub">El ranking definitivo de jugadores</div>
+  <div class="search-bar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Buscar jugador..." oninput="filterPlayers(this.value)"/>
+    </div>
+  </div>
+</div>
+
+<div class="ranking-section">
+  <div class="section-title">⚔ Modos de Juego ⚔</div>
+  <div class="section-desc">Selecciona el ranking que deseas ver</div>
+  <div class="section-title">Hecho por Xx_Aleix_12_xX</div>
+  <div class="modes-grid">
+    <div class="mode-card active" onclick="selectMode(this,'global')">
+      <div class="mode-icon">🌍</div><div class="mode-name">Global</div><div class="mode-desc">Ranking global</div>
+    </div>
+    <div class="mode-card" onclick="selectMode(this,'elytra')">
+      <div class="mode-icon">🪽</div><div class="mode-name">Elytra</div><div class="mode-desc">Ranking elytra</div>
+    </div>
+    <div class="mode-card" onclick="selectMode(this,'trade')">
+      <div class="mode-icon">⚔️</div><div class="mode-name">Trade</div><div class="mode-desc">Ranking trade</div>
+    </div>
+    <div class="mode-card" onclick="selectMode(this,'combo')">
+      <div class="mode-icon">🥊</div><div class="mode-name">Combo</div><div class="mode-desc">Ranking combo</div>
+    </div>
+  </div>
+
+  <div class="deco">👑 ⚔️ 👑 ⚔️ 👑</div>
+
+  <div class="tier-legend">
+    <div class="tl-pair">
+      <div class="tl-item"><div class="tl-dot" style="background:#ff2222"></div>HT1</div>
+      <span class="tl-sep">/</span>
+      <div class="tl-item"><div class="tl-dot" style="background:#ff6060"></div>LT1</div>
+    </div>
+    <span class="tl-sep">›</span>
+    <div class="tl-pair">
+      <div class="tl-item"><div class="tl-dot" style="background:#ff6600"></div>HT2</div>
+      <span class="tl-sep">/</span>
+      <div class="tl-item"><div class="tl-dot" style="background:#ff9c3c"></div>LT2</div>
+    </div>
+    <span class="tl-sep">›</span>
+    <div class="tl-pair">
+      <div class="tl-item"><div class="tl-dot" style="background:#ffc800"></div>HT3</div>
+      <span class="tl-sep">/</span>
+      <div class="tl-item"><div class="tl-dot" style="background:#c8c800"></div>LT3</div>
+    </div>
+    <span class="tl-sep">›</span>
+    <div class="tl-pair">
+      <div class="tl-item"><div class="tl-dot" style="background:#50c850"></div>HT4</div>
+      <span class="tl-sep">/</span>
+      <div class="tl-item"><div class="tl-dot" style="background:#00bcd4"></div>LT4</div>
+    </div>
+    <span class="tl-sep">›</span>
+    <div class="tl-pair">
+      <div class="tl-item"><div class="tl-dot" style="background:#8899ee"></div>HT5</div>
+      <span class="tl-sep">/</span>
+      <div class="tl-item"><div class="tl-dot" style="background:#94a3b8"></div>LT5</div>
+    </div>
+  </div>
+
+  <div class="section-title" id="rankingTitle">Ranking Global</div>
+  <div class="section-desc">Clasificación global de jugadores</div>
+
+  <div class="staff-panel" id="staffPanel">
+    <input type="text" id="newName" placeholder="Nombre jugador"/>
+    <input type="number" id="newWins" placeholder="Victorias" min="0"/>
+    <input type="text" id="newKD" placeholder="K/D (ej: 7.5)"/>
+    <select id="newTier">
+      <option value="HT1">HT1 ★ (mejor)</option>
+      <option value="LT1">LT1</option>
+      <option value="HT2">HT2</option>
+      <option value="LT2">LT2</option>
+      <option value="HT3">HT3</option>
+      <option value="LT3">LT3</option>
+      <option value="HT4">HT4</option>
+      <option value="LT4">LT4</option>
+      <option value="HT5">HT5</option>
+      <option value="LT5">LT5 (peor)</option>
+    </select>
+    <button class="btn-add" onclick="addPlayer()">➕ Añadir</button>
+  </div>
+
+  <div class="players-list" id="playersList"></div>
+</div>
+
+<footer>Kings Legends Tierlist &copy; 2026 · Hecho con <span>❤</span> por Xx_Aleix_12_xX</footer>
+
+<script>
+  const STAFF_PWD  = '1122334455';
+  const LS_KEY     = 'klt_data_v3';   // clave localStorage
+  const TIER_ORDER = ['HT1','LT1','HT2','LT2','HT3','LT3','HT4','LT4','HT5','LT5'];
+  const TIER_COLORS = {
+    HT1:'#ff2222',LT1:'#ff6060',HT2:'#ff6600',LT2:'#ff9c3c',
+    HT3:'#ffc800',LT3:'#c8c800',HT4:'#50c850',LT4:'#00bcd4',
+    HT5:'#8899ee',LT5:'#94a3b8'
+  };
+
+  /* ── DEFAULTS ── */
+  const DEFAULTS = {
+    global:[
+      {id:1,name:'KingSlayer',tier:'HT1',wins:1842,kd:'9.1'},
+      {id:2,name:'ShadowKing',tier:'LT1',wins:1720,kd:'8.6'},
+      {id:3,name:'LegendVoid',tier:'HT2',wins:1590,kd:'7.8'},
+      {id:4,name:'VoidWalker',tier:'LT2',wins:1430,kd:'7.2'},
+      {id:5,name:'CrownBreaker',tier:'HT3',wins:1340,kd:'6.9'},
+      {id:6,name:'IronThrone',tier:'LT3',wins:1210,kd:'6.1'},
+      {id:7,name:'GoldenBlade',tier:'HT4',wins:1120,kd:'5.8'},
+      {id:8,name:'NightCrown',tier:'LT4',wins:940,kd:'4.6'},
+      {id:9,name:'DuskReaper',tier:'HT5',wins:810,kd:'4.1'},
+      {id:10,name:'StormRider',tier:'LT5',wins:620,kd:'3.2'},
+    ],
+    elytra:[
+      {id:11,name:'ElytraGod',tier:'HT1',wins:1900,kd:'9.5'},
+      {id:12,name:'WingMaster',tier:'LT1',wins:1750,kd:'8.8'},
+      {id:13,name:'SkyKing',tier:'HT2',wins:1600,kd:'8.0'},
+      {id:14,name:'AirSlayer',tier:'LT2',wins:1440,kd:'7.3'},
+      {id:15,name:'CloudPvP',tier:'HT3',wins:1280,kd:'6.6'},
+      {id:16,name:'WindBreaker',tier:'LT3',wins:1100,kd:'5.9'},
+      {id:17,name:'GlideKing',tier:'HT4',wins:950,kd:'5.0'},
+      {id:18,name:'SwiftWing',tier:'LT4',wins:780,kd:'4.2'},
+      {id:19,name:'FlyerX',tier:'HT5',wins:580,kd:'3.4'},
+      {id:20,name:'NewWings',tier:'LT5',wins:300,kd:'2.1'},
+    ],
+    trade:[
+      {id:21,name:'TradeKing',tier:'HT1',wins:1870,kd:'9.3'},
+      {id:22,name:'SwordMaster',tier:'LT1',wins:1730,kd:'8.7'},
+      {id:23,name:'SlashPro',tier:'HT2',wins:1570,kd:'7.9'},
+      {id:24,name:'BlockGod',tier:'LT2',wins:1420,kd:'7.1'},
+      {id:25,name:'ParryKing',tier:'HT3',wins:1260,kd:'6.4'},
+      {id:26,name:'CounterX',tier:'LT3',wins:1090,kd:'5.7'},
+      {id:27,name:'TradePvP',tier:'HT4',wins:920,kd:'4.9'},
+      {id:28,name:'DefendPro',tier:'LT4',wins:750,kd:'4.0'},
+      {id:29,name:'SwordN00b',tier:'HT5',wins:550,kd:'3.1'},
+      {id:30,name:'NewTrade',tier:'LT5',wins:280,kd:'1.9'},
+    ],
+    combo:[
+      {id:31,name:'ComboGod',tier:'HT1',wins:2000,kd:'10.1'},
+      {id:32,name:'ChainKing',tier:'LT1',wins:1850,kd:'9.4'},
+      {id:33,name:'HitMaster',tier:'HT2',wins:1700,kd:'8.6'},
+      {id:34,name:'FlurryX',tier:'LT2',wins:1540,kd:'7.8'},
+      {id:35,name:'BurstKing',tier:'HT3',wins:1370,kd:'7.0'},
+      {id:36,name:'MultiHit',tier:'LT3',wins:1190,kd:'6.2'},
+      {id:37,name:'ComboPvP',tier:'HT4',wins:1010,kd:'5.3'},
+      {id:38,name:'ChainBreak',tier:'LT4',wins:830,kd:'4.4'},
+      {id:39,name:'HitN00b',tier:'HT5',wins:620,kd:'3.4'},
+      {id:40,name:'NewCombo',tier:'LT5',wins:310,kd:'2.0'},
+    ],
+  };
+
+  /* ── ESTADO ── */
+  let isStaff = false;
+  let currentMode = 'global';
+  let currentSearch = '';
+  let pendingDeleteId = null;
+  let nextId = 100; // arranca desde 100 para no chocar con defaults
+
+  /* ── LOCALSTORAGE ── */
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        // Calcula el nextId máximo para evitar colisiones
+        let maxId = 100;
+        Object.values(parsed).forEach(arr => arr.forEach(p => { if(p.id >= maxId) maxId = p.id + 1; }));
+        nextId = maxId;
+        return parsed;
+      }
+    } catch(e) {}
+    return JSON.parse(JSON.stringify(DEFAULTS));
+  }
+
+  function saveData() {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(DATA));
+    } catch(e) {
+      showToast('⚠ No se pudo guardar', true);
+    }
+  }
+
+  let DATA = loadData();
+
+  /* ── HELPERS ── */
+  function mkId() { return nextId++; }
+  function tierRank(t) { return TIER_ORDER.indexOf(t); }
+  function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function rc(i) { return i===0?'gold':i===1?'silver':i===2?'bronze':'normal'; }
+  function sortedPlayers() {
+    return [...DATA[currentMode]].sort((a,b) => tierRank(a.tier) - tierRank(b.tier));
+  }
+  function tierOptions(selected) {
+    return TIER_ORDER.map(t=>`<option value="${t}"${t===selected?' selected':''}>${t}</option>`).join('');
+  }
+
+  /* ── TOAST ── */
+  let toastTimer;
+  function showToast(msg, isErr=false) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast' + (isErr?' err':'');
+    setTimeout(()=>t.classList.add('show'), 10);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>t.classList.remove('show'), 2500);
+  }
+
+  /* ── PWD ── */
+  function openPwd() {
+    if(isStaff){ deactivateStaff(); return; }
+    document.getElementById('pwdInput').value='';
+    document.getElementById('pwdErr').textContent='';
+    document.getElementById('pwdOverlay').classList.add('show');
+    setTimeout(()=>document.getElementById('pwdInput').focus(), 80);
+  }
+  function closePwd() { document.getElementById('pwdOverlay').classList.remove('show'); }
+  function confirmPwd() {
+    if(document.getElementById('pwdInput').value === STAFF_PWD) {
+      closePwd(); activateStaff();
+    } else {
+      document.getElementById('pwdErr').textContent='❌ Contraseña incorrecta';
+      document.getElementById('pwdInput').value='';
+    }
+  }
+  function activateStaff() {
+    isStaff=true;
+    const b=document.getElementById('staffBtn');
+    b.classList.add('active'); b.textContent='✅ Staff ON';
+    document.getElementById('staffPanel').classList.add('show');
+    renderPlayers();
+  }
+  function deactivateStaff() {
+    isStaff=false;
+    const b=document.getElementById('staffBtn');
+    b.classList.remove('active'); b.textContent='🔐 Contraseña Staff';
+    document.getElementById('staffPanel').classList.remove('show');
+    renderPlayers();
+  }
+
+  /* ── DELETE ── */
+  function askDelete(id) {
+    const p = DATA[currentMode].find(x=>x.id===id);
+    if(!p) return;
+    pendingDeleteId = id;
+    document.getElementById('delName').textContent = p.name;
+    document.getElementById('confirmOverlay').classList.add('show');
+  }
+  function closeConfirm() {
+    pendingDeleteId = null;
+    document.getElementById('confirmOverlay').classList.remove('show');
+  }
+  function confirmDelete() {
+    if(pendingDeleteId === null) return;
+    const idx = DATA[currentMode].findIndex(p=>p.id===pendingDeleteId);
+    const name = idx !== -1 ? DATA[currentMode][idx].name : '';
+    if(idx !== -1) DATA[currentMode].splice(idx, 1);
+    pendingDeleteId = null;
+    document.getElementById('confirmOverlay').classList.remove('show');
+    saveData();                            // ← guarda en localStorage
+    renderPlayers();
+    showToast(`🗑 ${name} eliminado`);
+  }
+
+  /* ── TIER CHANGE ── */
+  function changeTier(id, val) {
+    const p = DATA[currentMode].find(x=>x.id===id);
+    if(p) { p.tier=val; saveData(); renderPlayers(); }  // ← guarda
+  }
+
+  /* ── RENDER ── */
+  function renderPlayers() {
+    const list = document.getElementById('playersList');
+    const players = sortedPlayers().filter(p=>p.name.toLowerCase().includes(currentSearch.toLowerCase()));
+    if(!players.length) {
+      list.innerHTML='<div class="empty-state"><div class="ei">🔍</div><p>No se encontraron jugadores</p></div>';
+      return;
+    }
+    if(isStaff) {
+      list.innerHTML = players.map((p,fi)=>`
+        <div class="player-row-staff">
+          <div class="player-rank ${rc(fi)}">#${fi+1}</div>
+          <div class="player-info" style="cursor:pointer" onclick="openPlayer(${p.id})">
+            <div class="player-name">${escHtml(p.name)}</div>
+            <div class="player-sub">${p.wins} victorias · K/D ${p.kd}</div>
+          </div>
+          <select class="tier-select" onchange="changeTier(${p.id},this.value)" onclick="event.stopPropagation()">
+            ${tierOptions(p.tier)}
+          </select>
+          <button class="btn-del" onclick="event.stopPropagation();askDelete(${p.id})">🗑 Eliminar</button>
+        </div>`).join('');
+    } else {
+      list.innerHTML = players.map((p,fi)=>`
+        <div class="player-row" onclick="openPlayer(${p.id})">
+          <div class="player-rank ${rc(fi)}">#${fi+1}</div>
+          <div class="player-info">
+            <div class="player-name">${escHtml(p.name)}</div>
+            <div class="player-sub">${p.wins} victorias · K/D ${p.kd}</div>
+          </div>
+          <div class="tier-badge t-${p.tier}">${p.tier}</div>
+        </div>`).join('');
+    }
+  }
+
+  /* ── ADD ── */
+  function addPlayer() {
+    const name = document.getElementById('newName').value.trim();
+    const wins = parseInt(document.getElementById('newWins').value)||0;
+    const kd   = document.getElementById('newKD').value.trim()||'0.0';
+    const tier = document.getElementById('newTier').value;
+    if(!name){ showToast('⚠ Escribe el nombre del jugador', true); return; }
+    DATA[currentMode].push({id:mkId(), name, tier, wins, kd});
+    saveData();                             // ← guarda
+    document.getElementById('newName').value='';
+    document.getElementById('newWins').value='';
+    document.getElementById('newKD').value='';
+    renderPlayers();
+    showToast(`✅ ${name} añadido`);
+  }
+
+  /* ── FILTERS ── */
+  function selectMode(el, mode) {
+    document.querySelectorAll('.mode-card').forEach(c=>c.classList.remove('active'));
+    el.classList.add('active');
+    currentMode = mode;
+    const titles={global:'Ranking Global',elytra:'Ranking Elytra',trade:'Ranking Trade',combo:'Ranking Combo'};
+    document.getElementById('rankingTitle').textContent = titles[mode];
+    renderPlayers();
+  }
+  function filterPlayers(val) { currentSearch=val; renderPlayers(); }
+
+  /* ── PLAYER MODAL ── */
+  function openPlayer(id) {
+    const sorted = sortedPlayers();
+    const p = DATA[currentMode].find(x=>x.id===id);
+    if(!p) return;
+    const pos = sorted.findIndex(x=>x.id===id)+1;
+    document.getElementById('mAvatar').src=`https://mc-heads.net/avatar/${encodeURIComponent(p.name)}/80`;
+    document.getElementById('mName').textContent=p.name;
+    const ml={global:'Global',elytra:'Elytra',trade:'Trade',combo:'Combo'};
+    document.getElementById('mRank').textContent=`TOP #${pos} · ${ml[currentMode]}`;
+    document.getElementById('mStats').innerHTML=`
+      <div class="stat-box">
+        <div class="stat-label">Tier</div>
+        <div class="stat-value" style="color:${TIER_COLORS[p.tier]||'#fff'}">${p.tier}</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Victorias</div>
+        <div class="stat-value">${p.wins}</div>
+      </div>
+      <div class="stat-box" style="grid-column:span 2">
+        <div class="stat-label">K/D Ratio</div>
+        <div class="stat-value">${p.kd}</div>
+      </div>`;
+    const nm=document.getElementById('mNameMC');
+    nm.textContent=`🔗 Ver ${p.name} en NameMC`;
+    nm.href=`https://namemc.com/profile/${encodeURIComponent(p.name)}`;
+    document.getElementById('playerOverlay').classList.add('show');
+  }
+  function closePlayer() { document.getElementById('playerOverlay').classList.remove('show'); }
+  function closePlayerBg(e) { if(e.target===document.getElementById('playerOverlay')) closePlayer(); }
+
+  renderPlayers();
+</script>
+</body>
+</html>
